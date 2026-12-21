@@ -1,0 +1,49 @@
+:root {
+  --loading-btn-swap: 200ms;
+  --loading-btn-blur: 2px;
+  --loading-btn-scale-from: 0.6;
+  --loading-btn-spin: 700ms;
+  --loading-btn-delay: 300ms;
+  --loading-btn-min: 500ms;
+  --loading-btn-ease: ease-in-out;
+}
+
+.t-loading-btn { position: relative; }
+.t-loading-btn-label,
+.t-loading-btn-icon {
+  transition:
+    opacity var(--loading-btn-swap) var(--loading-btn-ease),
+    scale var(--loading-btn-swap) var(--loading-btn-ease),
+    filter var(--loading-btn-swap) var(--loading-btn-ease);
+}
+.t-loading-btn-icon {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  opacity: 0;
+  scale: var(--loading-btn-scale-from);
+  filter: blur(var(--loading-btn-blur));
+}
+.t-loading-btn[data-state="loading"] .t-loading-btn-label,
+.t-loading-btn[data-state="done"] .t-loading-btn-label {
+  opacity: 0;
+  scale: var(--loading-btn-scale-from);
+  filter: blur(var(--loading-btn-blur));
+}
+.t-loading-btn[data-state="loading"] .t-loading-btn-spin,
+.t-loading-btn[data-state="done"] .t-loading-btn-done {
+  opacity: 1;
+  scale: 1;
+  filter: blur(0);
+}
+.t-loading-btn[aria-busy="true"] { cursor: progress; }
+.t-loading-btn-spin svg { animation: t-loading-btn-spin var(--loading-btn-spin) linear infinite; }
+@keyframes t-loading-btn-spin { to { rotate: 360deg; } }
+
+/* Reduced motion keeps the cross-fade and the spin (the spin is the
+   status itself) but drops the scale and blur. */
+@media (prefers-reduced-motion: reduce) {
+  .t-loading-btn-label,
+  .t-loading-btn-icon { scale: none !important; filter: none !important; }
+}

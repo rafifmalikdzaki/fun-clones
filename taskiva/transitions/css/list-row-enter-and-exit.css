@@ -1,0 +1,57 @@
+:root {
+  --rows-enter: 250ms;
+  --rows-exit: 150ms;
+  --rows-collapse: 200ms;
+  --rows-distance: 4px;
+  --rows-flash-dur: 1200ms;
+  --rows-flash: rgba(23, 24, 28, 0.06);
+  --rows-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.t-row {
+  display: grid;
+  grid-template-rows: 1fr;
+  transition: grid-template-rows var(--rows-enter) var(--rows-ease);
+}
+/* Closing: the content fades first, then the slot folds after it. */
+.t-row[data-state="closed"] {
+  grid-template-rows: 0fr;
+  transition: grid-template-rows var(--rows-collapse) var(--rows-ease) var(--rows-exit);
+}
+/* The 0fr track can only collapse a child that clips itself. */
+.t-row-clip {
+  min-height: 0;
+  overflow: hidden;
+}
+.t-row-inner {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 34px;
+  padding: 0 6px 0 8px;
+  border-radius: 8px;
+  transition:
+    opacity var(--rows-enter) var(--rows-ease),
+    translate var(--rows-enter) var(--rows-ease);
+}
+.t-row[data-state="closed"] .t-row-inner {
+  opacity: 0;
+  translate: 0 calc(var(--rows-distance) * -1);
+  transition:
+    opacity var(--rows-exit) ease-out,
+    translate var(--rows-exit) ease-out;
+}
+/* A new row flashes once so the eye finds it. */
+.t-row[data-new] .t-row-inner {
+  animation: t-row-flash var(--rows-flash-dur) ease-out;
+}
+@keyframes t-row-flash {
+  from { background-color: var(--rows-flash); }
+  to   { background-color: transparent; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .t-row,
+  .t-row-inner { transition: none !important; }
+  .t-row[data-state="closed"] .t-row-inner { translate: none; }
+}
