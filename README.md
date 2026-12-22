@@ -1,9 +1,40 @@
 # fun-clones
 
-A collection of local UI clones. Each clone is a self-contained project in its own folder.
+A collection of local UI clones. Each clone lives in its own folder and is a self-contained app: its own dependencies, README, tests, and desktop shell.
+
+This repo is a workshop for rebuilding familiar interfaces and motion studies on a shared local stack. The clones are for learning and local use. They are not the original products, and they do not talk to those products' backends.
 
 ## Clones
 
-- [`taskiva/`](./taskiva/) — Taskiva / Garnaco project dashboard (Tauri 2 + SolidJS 2)
+- [`taskiva/`](./taskiva/) — Taskiva / Garnaco project dashboard. Tauri 2, SolidJS 2, Tailwind, Kobalte, SQLite.
+- [`baseten/`](./baseten/) — Baseten public marketing site, plus a first-principles lesson path in `baseten/learn/`.
+- [`grainflow/`](./grainflow/) — Splash-only window with Three.js grain flow, string streamlines, and a dye fluid that keeps moving on its own.
 
-Run commands from inside the clone directory. See `taskiva/README.md`.
+## How to run a clone
+
+Work inside the clone directory. Do not install or run from the repo root.
+
+```bash
+cd taskiva   # or baseten, or grainflow
+pnpm install
+pnpm dev
+pnpm tauri dev
+pnpm test
+pnpm build
+```
+
+- `pnpm dev` serves that clone's Vite UI in the browser.
+- `pnpm tauri dev` opens the native window.
+- Each clone README lists its port, stack, and checks.
+
+Default Vite ports:
+
+| Clone | Port |
+| --- | --- |
+| Taskiva | 5173 |
+| Baseten | 5174 |
+| Grainflow | 5175 |
+
+## Agent instructions
+
+If you are a coding agent and the user did not name a clone, follow [`AGENTS.md`](./AGENTS.md).
