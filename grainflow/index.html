@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Grainflow</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        --bg: #0c0d10;
+        --ink: #e8edf6;
+        --muted: #9aa6b8;
+        --line: rgba(190, 210, 255, 0.16);
+        --accent: #6ea0ff;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        margin: 0;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Avenir Next", "Segoe UI", sans-serif;
+      }
+
+      .splash {
+        position: relative;
+        width: 100vw;
+        height: 100vh;
+        background: var(--bg);
+      }
+
+      .splash-head {
+        position: absolute;
+        z-index: 2;
+        top: 0;
+        left: 0;
+        right: 0;
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 16px;
+        padding: 16px 20px;
+        background: linear-gradient(to bottom, rgba(12, 13, 16, 0.78), rgba(12, 13, 16, 0));
+        pointer-events: none;
+      }
+
+      .splash-head h1,
+      .splash-controls,
+      .mode-toggle,
+      .grain-controls {
+        pointer-events: auto;
+      }
+
+      h1 {
+        margin: 0;
+        font-size: 26px;
+        letter-spacing: 0.06em;
+        font-weight: 600;
+        text-shadow: 0 1px 12px rgba(0, 0, 0, 0.55);
+      }
+
+      .splash-controls {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-end;
+        gap: 10px;
+      }
+
+      .mode-toggle {
+        display: flex;
+        gap: 6px;
+        padding: 4px;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        background: rgba(16, 18, 24, 0.82);
+      }
+
+      .mode-toggle button {
+        appearance: none;
+        border: 0;
+        background: transparent;
+        color: var(--muted);
+        font: inherit;
+        font-size: 14px;
+        padding: 6px 14px;
+        border-radius: 999px;
+        cursor: pointer;
+      }
+
+      .mode-toggle button[aria-pressed="true"] {
+        background: var(--accent);
+        color: #081018;
+      }
+
+      .grain-controls {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        min-width: 220px;
+        padding: 10px 12px;
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        background: rgba(16, 18, 24, 0.82);
+      }
+
+      .grain-controls label {
+        display: grid;
+        grid-template-columns: 48px 1fr 42px;
+        align-items: center;
+        gap: 8px;
+        color: var(--muted);
+        font-size: 13px;
+      }
+
+      .grain-controls input[type="range"] {
+        width: 100%;
+        accent-color: var(--accent);
+      }
+
+      .grain-controls span {
+        color: var(--ink);
+        text-align: right;
+        font-variant-numeric: tabular-nums;
+      }
+
+      #splash-canvas {
+        position: absolute;
+        inset: 0;
+        display: block;
+        width: 100%;
+        height: 100%;
+        background: var(--bg);
+        cursor: crosshair;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="splash" aria-label="Grainflow splash">
+      <canvas id="splash-canvas" width="880" height="640"></canvas>
+      <header class="splash-head">
+        <h1>Grainflow</h1>
+        <div id="splash-controls" class="splash-controls">
+          <div id="mode-toggle" class="mode-toggle" role="tablist" aria-label="Animation mode">
+            <button type="button" data-mode="grain" aria-pressed="true">Grain flow</button>
+            <button type="button" data-mode="strings" aria-pressed="false">Strings</button>
+            <button type="button" data-mode="fluid" aria-pressed="false">Fluid</button>
+          </div>
+          <div class="grain-controls">
+            <label>
+              Count
+              <input type="range" min="120" max="2400" step="10" value="650" />
+              <span>650</span>
+            </label>
+            <label>
+              Size
+              <input type="range" min="4" max="48" step="0.5" value="12" />
+              <span>12.0</span>
+            </label>
+          </div>
+        </div>
+      </header>
+    </div>
+    <script type="module" src="/src/index.tsx"></script>
+  </body>
+</html>
