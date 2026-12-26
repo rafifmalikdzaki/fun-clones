@@ -120,16 +120,18 @@ aside svg {
   margin: 0.35rem 0 1.35rem;
 }
 .tabs button,
-nav button {
+.tabs a,
+nav button,
+nav a {
   padding: 0 0.7rem;
   min-height: 2.4rem;
 }
+.tabs a:last-child,
 .tabs button:last-child {
-  background: #f1f1f2;
-  font-weight: 600;
   border-radius: 2rem;
 }
-nav button {
+nav button,
+nav a {
   width: 100%;
   min-height: 2.7rem;
   padding-left: 0.35rem;
@@ -146,6 +148,7 @@ nav small {
   color: #99999e;
   font-size: 0.86rem;
 }
+nav a:nth-child(4) small,
 nav button:nth-child(4) small {
   color: #252632;
   background: linear-gradient(105deg, #fff5ea, #ebecfe);
@@ -250,7 +253,7 @@ header strong {
   font-weight: 600;
 }
 header span,
-header > button:first-of-type {
+header > button[aria-label="Show sidebar"] {
   color: #727275;
 }
 .status,

@@ -31,7 +31,7 @@ const templates = [
   ],
 ];
 
-export function Welcome() {
+export function Welcome({ name }: { name: string }) {
   return (
     <div className="welcome">
       <svg viewBox="0 0 30 30" aria-hidden="true">
@@ -43,7 +43,7 @@ export function Welcome() {
           />
         ))}
       </svg>
-      <h1>Ask about your models, Yasir.</h1>
+      <h1>Ask about your models, {name}.</h1>
       <p>
         Grove answers from your models and data. Nothing leaves your servers.
       </p>

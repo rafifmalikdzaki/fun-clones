@@ -9,7 +9,7 @@ This repo is a workshop for rebuilding familiar interfaces and motion studies on
 - [`taskiva/`](./taskiva/) — Taskiva / Garnaco project dashboard. Tauri 2, SolidJS 2, Tailwind, Kobalte, SQLite.
 - [`baseten/`](./baseten/) — Baseten public marketing site, plus a first-principles lesson path in `baseten/learn/`.
 - [`grainflow/`](./grainflow/) — Splash-only window with Three.js grain flow, string streamlines, and a dye fluid that keeps moving on its own.
-- [`grove/`](./grove/) — Ask Grove local chat demo with React, TanStack Router and Query, Tauri 2, and a [hands-on rebuild guide](./grove/learn/01-setup.md).
+- [`grove/`](./grove/) — Local-first Grove platform with models, knowledge bases, deployments, Ask Grove, React, TanStack Router and Query, Tauri 2, and a [hands-on Ask rebuild guide](./grove/learn/01-setup.md).
 
 ## How to run a clone
 
