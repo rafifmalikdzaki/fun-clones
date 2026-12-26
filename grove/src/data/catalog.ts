@@ -200,7 +200,12 @@ export function rollbackDeployment(id: string) {
         ...catalog,
         deployments: catalog.deployments.map((item) =>
           item.id === id
-            ? { ...item, status: "live" as const, version: restored }
+            ? {
+                ...item,
+                status: "live" as const,
+                version: restored,
+                previousVersion: item.version,
+              }
             : item,
         ),
       },

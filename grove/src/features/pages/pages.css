@@ -10,6 +10,16 @@
   justify-content: space-between;
   gap: 1rem;
   margin-bottom: 1.4rem;
+  flex-wrap: wrap;
+}
+.page a.pill {
+  text-decoration: none;
+}
+.page-head .inline {
+  flex-wrap: nowrap;
+}
+.page-head input {
+  width: 10rem;
 }
 .page h1 {
   font-size: 1.8rem;

@@ -36,6 +36,7 @@ it("pauses a model and rolls back a failed deployment", () => {
   )!;
   expect(restored.status).toBe("live");
   expect(restored.version).toBe(failed.previousVersion);
+  expect(restored.previousVersion).toBe(failed.version);
 });
 
 it("creates a model in the current space and updates the profile name", () => {

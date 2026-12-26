@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState } from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { History, X } from "lucide-react";
 import { useCatalog } from "../../app/catalog";
 import { defaultContext, historyKey, send, type Chat } from "../../data/chats";
 import { Welcome, Suggestions, Templates } from "./Starters";
@@ -8,11 +7,9 @@ import { Composer } from "./Composer";
 
 export function Ask({
   chat,
-  chats,
   open,
 }: {
   chat?: Chat;
-  chats: Chat[];
   open: (id?: string) => void;
 }) {
   const { data: catalog } = useCatalog();
@@ -21,7 +18,6 @@ export function Ask({
   );
   const [draft, edit] = useState("");
   const [attachment, setAttachment] = useState<string>();
-  const history = useRef<HTMLDialogElement>(null);
   const input = useRef<HTMLTextAreaElement>(null);
   const log = useRef<HTMLDivElement>(null);
   const client = useQueryClient();
@@ -52,14 +48,6 @@ export function Ask({
     edit(text);
     input.current?.focus();
   }
-  function reset() {
-    if (pending) return;
-    edit("");
-    setAttachment(undefined);
-    message.reset();
-    update(defaultContext(catalog?.settings.currentSpace));
-    if (chat) open();
-  }
   function submit() {
     if (!pending && draft.trim())
       message.mutate({ id: chat?.id, draft, context, attachment });
@@ -69,16 +57,6 @@ export function Ask({
 
   return (
     <div className="ask">
-      <div className="ask-bar">
-        <button
-          className="pill"
-          disabled={pending}
-          onClick={() => history.current?.showModal()}
-        >
-          <History />
-          History
-        </button>
-      </div>
       <div className="workspace">
         {(chat || pending) && (
           <div ref={log} className="thread" role="log">
@@ -130,39 +108,6 @@ export function Ask({
         </div>
         {!chat && !pending && <Templates pick={pick} />}
       </div>
-      <dialog ref={history} aria-label="History">
-        <h2>
-          History
-          <button
-            aria-label="Close history"
-            onClick={() => history.current?.close()}
-          >
-            <X />
-          </button>
-        </h2>
-        <button
-          className="pill"
-          onClick={() => {
-            history.current?.close();
-            reset();
-          }}
-        >
-          New chat
-        </button>
-        {!chats.length && <p>No conversations yet.</p>}
-        {chats.map((item) => (
-          <button
-            className="entry"
-            key={item.id}
-            onClick={() => {
-              history.current?.close();
-              open(item.id);
-            }}
-          >
-            {item.turns[0].prompt}
-          </button>
-        ))}
-      </dialog>
     </div>
   );
 }

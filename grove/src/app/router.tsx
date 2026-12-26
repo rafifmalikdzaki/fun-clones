@@ -51,7 +51,7 @@ function AskScreen() {
     if (target) void navigate({ to: "/ask/$id", params: { id: target } });
     else void navigate({ to: "/ask" });
   }
-  return <Ask key={id} chat={chat} chats={chats} open={open} />;
+  return <Ask key={id} chat={chat} open={open} />;
 }
 
 const root = createRootRoute({

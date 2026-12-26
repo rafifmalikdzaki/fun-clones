@@ -1,13 +1,14 @@
-import { useRef, useState, type ReactNode } from "react";
-import { Link, useRouterState } from "@tanstack/react-router";
-import { PanelLeft, X } from "lucide-react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
+import { Link, useNavigate, useRouterState } from "@tanstack/react-router";
+import { History, PanelLeft, X } from "lucide-react";
+import { useQuery } from "@tanstack/react-query";
 import { useCatalog, useCatalogMutation } from "../../app/catalog";
 import {
   markNotificationRead,
   searchCatalog,
   setSpace,
 } from "../../data/catalog";
-import { readChats } from "../../data/chats";
+import { historyKey, readChats } from "../../data/chats";
 import type { Space } from "../../data/types";
 import { Sidebar } from "./Sidebar";
 import "./shell.css";
@@ -33,9 +34,18 @@ export function Shell({ children }: { children: ReactNode }) {
   const [query, setQuery] = useState("");
   const search = useRef<HTMLDialogElement>(null);
   const notes = useRef<HTMLDialogElement>(null);
+  const history = useRef<HTMLDialogElement>(null);
   const path = useRouterState({ select: (state) => state.location.pathname });
+  const navigate = useNavigate();
+  const chats =
+    useQuery({ queryKey: historyKey, queryFn: readChats }).data ?? [];
   const changeSpace = useCatalogMutation(setSpace);
   const markRead = useCatalogMutation(markNotificationRead);
+  const onAsk = path.startsWith("/ask") || path.startsWith("/chat");
+
+  useEffect(() => {
+    if (window.innerWidth <= 800) showSidebar(false);
+  }, [path]);
 
   if (error)
     return (
@@ -109,6 +119,15 @@ export function Shell({ children }: { children: ReactNode }) {
             {catalog.settings.currentSpace}
             <span>· Private</span>
           </div>
+          {onAsk && (
+            <button
+              className="pill"
+              onClick={() => history.current?.showModal()}
+            >
+              <History />
+              History
+            </button>
+          )}
         </header>
         {children}
       </main>
@@ -159,6 +178,39 @@ export function Shell({ children }: { children: ReactNode }) {
           >
             <strong>{item.read ? item.title : `Unread · ${item.title}`}</strong>
             <span>{item.body}</span>
+          </button>
+        ))}
+      </dialog>
+      <dialog ref={history} aria-label="History">
+        <h2>
+          History
+          <button
+            aria-label="Close history"
+            onClick={() => history.current?.close()}
+          >
+            <X />
+          </button>
+        </h2>
+        <button
+          className="pill"
+          onClick={() => {
+            history.current?.close();
+            void navigate({ to: "/ask" });
+          }}
+        >
+          New chat
+        </button>
+        {!chats.length && <p>No conversations yet.</p>}
+        {chats.map((item) => (
+          <button
+            className="entry"
+            key={item.id}
+            onClick={() => {
+              history.current?.close();
+              void navigate({ to: "/ask/$id", params: { id: item.id } });
+            }}
+          >
+            {item.turns[0].prompt}
           </button>
         ))}
       </dialog>
