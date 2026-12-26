@@ -9,13 +9,14 @@ This repo is a workshop for rebuilding familiar interfaces and motion studies on
 - [`taskiva/`](./taskiva/) — Taskiva / Garnaco project dashboard. Tauri 2, SolidJS 2, Tailwind, Kobalte, SQLite.
 - [`baseten/`](./baseten/) — Baseten public marketing site, plus a first-principles lesson path in `baseten/learn/`.
 - [`grainflow/`](./grainflow/) — Splash-only window with Three.js grain flow, string streamlines, and a dye fluid that keeps moving on its own.
+- [`grove/`](./grove/) — Ask Grove local chat demo with React, TanStack Router and Query, Tauri 2, and a [hands-on rebuild guide](./grove/learn/01-setup.md).
 
 ## How to run a clone
 
 Work inside the clone directory. Do not install or run from the repo root.
 
 ```bash
-cd taskiva   # or baseten, or grainflow
+cd taskiva   # or baseten, grainflow, grove
 pnpm install
 pnpm dev
 pnpm tauri dev
@@ -34,6 +35,7 @@ Default Vite ports:
 | Taskiva | 5173 |
 | Baseten | 5174 |
 | Grainflow | 5175 |
+| Grove | 5176 |
 
 ## Agent instructions
 

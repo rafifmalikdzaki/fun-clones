@@ -1,0 +1,198 @@
+.composer {
+  background: #f5f5f5;
+  border-radius: 1.35rem;
+  padding: 0.3rem;
+}
+form {
+  border: var(--line);
+  background: #fff;
+  border-radius: 1.15rem;
+  padding: 1.3rem 1.25rem 1rem;
+  box-shadow: 0 0.1rem 0.5rem #00000008;
+}
+form:focus-within {
+  border-color: #9186e0;
+  box-shadow: 0 0 0 2px #8479f024;
+}
+textarea {
+  display: block;
+  resize: none;
+  width: 100%;
+  height: 5.4rem;
+  font-size: 1.1rem;
+}
+textarea:focus-visible {
+  outline: none;
+}
+textarea::placeholder {
+  color: #909092;
+}
+fieldset {
+  margin: 0;
+  padding: 0;
+  border: none;
+  min-width: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+}
+fieldset i {
+  height: 1.6rem;
+  border-left: var(--line);
+}
+.round {
+  width: 2.5rem;
+  padding: 0;
+  justify-content: center;
+}
+.round svg {
+  width: 1.45rem;
+  height: 1.45rem;
+}
+.picker {
+  position: relative;
+  padding: 0 0.65rem;
+  font-weight: 500;
+}
+.picker span,
+.picker svg:last-of-type {
+  color: var(--muted);
+}
+.picker select {
+  opacity: 0;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+}
+.picker:focus-within {
+  outline: 2px solid #8479f0;
+}
+fieldset button:nth-last-child(2) {
+  margin-left: auto;
+  color: #72727a;
+}
+.send {
+  color: white;
+  background: #252525;
+}
+button.send:not(:disabled):hover {
+  background: #494949;
+}
+.send:disabled {
+  background: #f1f1f1;
+  border-color: transparent;
+  color: #969696;
+}
+.send svg {
+  width: 1.15rem;
+}
+.sources,
+.sources div {
+  display: flex;
+  align-items: center;
+}
+.sources {
+  min-height: 3.15rem;
+  color: #626267;
+  padding: 0.4rem 1rem 0;
+  gap: 0.7rem;
+  font-size: 0.96rem;
+}
+.sources div {
+  margin-left: auto;
+}
+.sources div svg {
+  padding: 0.3rem;
+  background: white;
+  border-radius: 50%;
+  width: 1.68rem;
+  height: 1.68rem;
+  margin-left: -0.12rem;
+  color: #185677;
+  stroke-width: 2.5;
+}
+.sources div svg:nth-child(3n) {
+  color: #008f7c;
+}
+.sources div svg:nth-child(4) {
+  color: #de4331;
+}
+.sources div svg:nth-child(5) {
+  color: #2864d8;
+}
+.thread {
+  flex: 1;
+  overflow: auto;
+  width: min(53.2rem, 100%);
+  padding: 2rem 0;
+  font-size: 1.25rem;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.thread + .center {
+  padding: 1.5rem 0;
+  margin: 0;
+}
+article p:first-child {
+  width: fit-content;
+  background: #f0f0f1;
+  padding: 1rem 1.4rem;
+  border-radius: 1.4rem;
+  margin: 2rem 0 1.6rem auto;
+  max-width: 85%;
+}
+article strong {
+  font-size: 1rem;
+  color: var(--muted);
+}
+dialog {
+  width: min(38rem, 90%);
+  border: var(--line);
+  border-radius: 1.4rem;
+  padding: 2rem;
+  color: inherit;
+  font-size: 1.2rem;
+}
+dialog::backdrop {
+  background: #16161c36;
+}
+h2 {
+  display: flex;
+  justify-content: space-between;
+  margin: 0 0 1rem;
+}
+dialog .pill {
+  margin-bottom: 1.2rem;
+}
+.entry {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  text-align: left;
+  padding: 1.2rem 0.5rem;
+  width: 100%;
+  border-top: var(--line);
+}
+@media (max-width: 540px) {
+  .sources div,
+  fieldset i,
+  .picker span {
+    display: none;
+  }
+  .sources button {
+    margin-left: auto;
+  }
+  .picker {
+    padding: 0 0.55rem;
+  }
+  textarea {
+    font-size: 1.4rem;
+    height: 7rem;
+  }
+  .thread {
+    min-height: 12rem;
+  }
+}
