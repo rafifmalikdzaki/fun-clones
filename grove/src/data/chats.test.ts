@@ -23,7 +23,17 @@ it("uses the prompt and selected context to simulate a reply", () => {
   const reply = answer("LATENCY?", context);
   for (const value of Object.values(context)) expect(reply).toContain(value);
   expect(reply).toContain("p95");
-  expect(answer("Compare models", context)).toContain("baseline");
+  expect(answer("Compare models", context)).toContain("versus");
+});
+
+it("uses catalog incidents when explaining a deployment", () => {
+  const reply = answer("Review the last failed deployment", {
+    model: "grove-pro",
+    source: "Legal docs",
+    space: "Production",
+  });
+  expect(reply).toContain("grove-pro prod");
+  expect(reply).toContain("v3");
 });
 
 it("persists turns and moves a reopened conversation to the front", async () => {

@@ -11,6 +11,7 @@ Current clones:
 - `taskiva/` — local-first project dashboard
 - `baseten/` — marketing-site clone and lesson path
 - `grainflow/` — splash window with grain, strings, and fluid modes
+- `grove/` — local-first Grove platform and Ask-screen lesson path
 
 Read the top-level `README.md` and the clone's own `README.md` before changing code.
 

@@ -1,0 +1,116 @@
+.page {
+  flex: 1;
+  overflow: auto;
+  padding: 1.6rem 1.8rem 2.4rem;
+  width: 100%;
+}
+.page-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.4rem;
+}
+.page h1 {
+  font-size: 1.8rem;
+}
+.page h2 {
+  margin: 1.4rem 0 0.7rem;
+  font-size: 1.1rem;
+}
+.cards {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.9rem;
+}
+.cards article,
+.doc {
+  background: white;
+  border: var(--line);
+  border-radius: 1rem;
+  padding: 1rem 1.1rem;
+}
+.cards small,
+.list span,
+.doc p {
+  color: var(--muted);
+}
+.cards strong {
+  display: block;
+  font-size: 1.6rem;
+  margin: 0.25rem 0;
+}
+.list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.55rem;
+}
+.list li,
+.inline,
+.stack {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  flex-wrap: wrap;
+  background: white;
+  border: var(--line);
+  border-radius: 0.9rem;
+  padding: 0.85rem 1rem;
+}
+.list a {
+  color: inherit;
+  font-weight: 600;
+  text-decoration: none;
+}
+.chip {
+  border-radius: 1rem;
+  padding: 0.15rem 0.55rem;
+  background: #f1f1f2;
+  font-size: 0.85rem;
+}
+.chip.live,
+.chip.passed {
+  background: #e7f8ee;
+  color: #137a45;
+}
+.chip.failed,
+.chip.paused {
+  background: #fdecea;
+  color: #b42318;
+}
+.chip.training,
+.chip.rolling,
+.chip.ready {
+  background: #eef2ff;
+  color: #3538cd;
+}
+.inline,
+.stack {
+  background: none;
+  border: 0;
+  padding: 0;
+}
+.stack {
+  display: grid;
+  max-width: 32rem;
+}
+.page input,
+.page textarea,
+dialog input {
+  border: 1px solid #e5e5e7;
+  border-radius: 0.7rem;
+  padding: 0.55rem 0.75rem;
+  background: white;
+  width: 100%;
+}
+.page textarea {
+  min-height: 7rem;
+  resize: vertical;
+}
+@media (max-width: 800px) {
+  .cards {
+    grid-template-columns: 1fr 1fr;
+  }
+}

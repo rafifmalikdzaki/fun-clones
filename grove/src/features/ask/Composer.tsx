@@ -16,7 +16,7 @@ import {
 } from "lucide-react";
 import { useState, type Ref } from "react";
 import type { Context } from "../../data/chats";
-import { spaces } from "./Sidebar";
+import { spaces } from "../../data/types";
 
 function Picker({
   label,
@@ -24,18 +24,20 @@ function Picker({
   options,
   change,
   icon: Icon,
+  extra,
 }: {
   label: string;
   value: string;
   options: string[];
   change: (value: string) => void;
   icon: LucideIcon;
+  extra?: string;
 }) {
   return (
     <label className="picker">
       <Icon />
       {value}
-      {value === "Legal docs" && <span>48,210</span>}
+      {extra && <span>{extra}</span>}
       <ChevronDown />
       <select
         aria-label={label}
@@ -58,6 +60,11 @@ type Props = {
   update: (value: Context) => void;
   submit: () => void;
   pending: boolean;
+  attachment?: string;
+  attach: (name?: string) => void;
+  models: string[];
+  sources: string[];
+  counts: Record<string, number>;
 };
 
 export function Composer({
@@ -68,8 +75,13 @@ export function Composer({
   update,
   submit,
   pending,
+  attachment,
+  attach,
+  models,
+  sources,
+  counts,
 }: Props) {
-  const [sources, setSources] = useState(true);
+  const [sourcesOpen, setSources] = useState(true);
   return (
     <div className="composer">
       <form
@@ -96,33 +108,48 @@ export function Composer({
             }
           }}
         />
+        {attachment && <p className="attached">Attached: {attachment}</p>}
         <fieldset disabled={pending}>
-          <button className="round" disabled title="Attachments unavailable">
+          <label className="round" title="Attach a local file">
             <Plus />
-          </button>
+            <input
+              type="file"
+              hidden
+              aria-label="Attach file"
+              onChange={(event) => {
+                attach(event.target.files?.[0]?.name);
+                event.target.value = "";
+              }}
+            />
+          </label>
           <i />
           <Picker
             icon={Box}
             label="Model"
-            options={["claims-assist", "claims-lite", "grove-pro"]}
+            options={models}
             value={context.model}
             change={(model) => update({ ...context, model })}
           />
           <Picker
             icon={Database}
             label="Knowledge base"
-            options={["Legal docs", "Policy library", "Support tickets"]}
+            options={sources}
             value={context.source}
+            extra={
+              counts[context.source]
+                ? String(counts[context.source])
+                : undefined
+            }
             change={(source) => update({ ...context, source })}
           />
           <Picker
             icon={ChartPie}
             label="Environment"
-            options={spaces}
+            options={[...spaces]}
             value={context.space}
             change={(space) => update({ ...context, space })}
           />
-          <button disabled title="Microphone unavailable">
+          <button type="button" disabled title="Microphone unavailable">
             <Mic />
           </button>
           <button
@@ -134,12 +161,9 @@ export function Composer({
           </button>
         </fieldset>
       </form>
-      {sources && (
+      {sourcesOpen && (
         <div className="sources">
-          <Plug />{" "}
-          <span title="Preview only — integrations unavailable">
-            Connect your data sources to Grove
-          </span>
+          <Plug /> <span>Connect your data sources to Grove</span>
           <div aria-hidden="true">
             <Snowflake />
             <Database />
@@ -149,6 +173,7 @@ export function Composer({
             <Cloud />
           </div>
           <button
+            type="button"
             aria-label="Dismiss sources"
             onClick={() => setSources(false)}
           >

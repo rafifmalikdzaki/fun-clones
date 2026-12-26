@@ -1,17 +1,10 @@
 import { useEffect, useRef, useState } from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { History, PanelLeft, X } from "lucide-react";
-import { historyKey, send, type Chat } from "../../data/chats";
-import { Sidebar } from "./Sidebar";
+import { History, X } from "lucide-react";
+import { useCatalog } from "../../app/catalog";
+import { defaultContext, historyKey, send, type Chat } from "../../data/chats";
 import { Welcome, Suggestions, Templates } from "./Starters";
 import { Composer } from "./Composer";
-import "./ask.css";
-
-const defaults = {
-  model: "claims-assist",
-  source: "Legal docs",
-  space: "Production",
-};
 
 export function Ask({
   chat,
@@ -22,9 +15,12 @@ export function Ask({
   chats: Chat[];
   open: (id?: string) => void;
 }) {
-  const [context, update] = useState(chat?.turns.at(-1)?.context ?? defaults);
+  const { data: catalog } = useCatalog();
+  const [context, update] = useState(
+    () => chat?.turns.at(-1)?.context ?? defaultContext(),
+  );
   const [draft, edit] = useState("");
-  const [sidebar, showSidebar] = useState(() => window.innerWidth > 800);
+  const [attachment, setAttachment] = useState<string>();
   const history = useRef<HTMLDialogElement>(null);
   const input = useRef<HTMLTextAreaElement>(null);
   const log = useRef<HTMLDivElement>(null);
@@ -34,6 +30,7 @@ export function Ask({
     onSuccess(next) {
       client.setQueryData(historyKey, next);
       edit("");
+      setAttachment(undefined);
       if (!chat) open(next[0].id);
     },
   });
@@ -42,6 +39,14 @@ export function Ask({
     if (log.current) log.current.scrollTop = log.current.scrollHeight;
     if (chat && !pending) input.current?.focus();
   }, [chat, pending]);
+  useEffect(() => {
+    if (!chat && catalog)
+      update((current) =>
+        current.space === catalog.settings.currentSpace
+          ? current
+          : defaultContext(catalog.settings.currentSpace),
+      );
+  }, [catalog, chat]);
 
   function pick(text: string) {
     edit(text);
@@ -50,91 +55,81 @@ export function Ask({
   function reset() {
     if (pending) return;
     edit("");
+    setAttachment(undefined);
     message.reset();
-    update(defaults);
-    if (window.innerWidth <= 800) showSidebar(false);
+    update(defaultContext(catalog?.settings.currentSpace));
     if (chat) open();
   }
   function submit() {
     if (!pending && draft.trim())
-      message.mutate({ id: chat?.id, draft, context });
+      message.mutate({ id: chat?.id, draft, context, attachment });
   }
 
+  if (!catalog) return <p>Loading Ask Grove…</p>;
+
   return (
-    <div className="frame">
-      {sidebar && (
-        <>
-          <button
-            className="shade"
-            aria-label="Close navigation"
-            onClick={() => showSidebar(false)}
-          />
-          <Sidebar
-            reset={reset}
-            toggle={() => showSidebar(false)}
-            selectSpace={(space) => {
-              if (!pending) update({ ...context, space });
-              if (window.innerWidth <= 800) showSidebar(false);
-            }}
-          />
-        </>
-      )}
-      <main>
-        <header>
-          {!sidebar && (
-            <button aria-label="Show sidebar" onClick={() => showSidebar(true)}>
-              <PanelLeft />
-            </button>
-          )}
-          <button onClick={reset}>Home</button>
-          <span>/</span>
-          <strong>Ask Grove</strong>
-          <div className="status">
-            {context.space}
-            <span>· Private</span>
-          </div>
-          <button
-            className="pill"
-            disabled={pending}
-            onClick={() => history.current?.showModal()}
-          >
-            <History />
-            History
-          </button>
-        </header>
-        <div className="workspace">
-          {(chat || pending) && (
-            <div ref={log} className="thread" role="log">
-              {chat?.turns.map((turn, i) => (
-                <article key={i}>
-                  <p>{turn.prompt}</p>
-                  <strong>Grove · Simulated reply</strong>
-                  <p>{turn.reply}</p>
-                </article>
-              ))}
-              {pending && (
-                <article>
-                  <p>{draft}</p>
-                  <strong>Preparing simulated reply…</strong>
-                </article>
-              )}
-            </div>
-          )}
-          <div className="center">
-            {!chat && !pending && <Welcome />}
-            {message.isError && (
-              <p role="alert">
-                Could not save this reply. Check local storage and retry.
-              </p>
+    <div className="ask">
+      <div className="ask-bar">
+        <button
+          className="pill"
+          disabled={pending}
+          onClick={() => history.current?.showModal()}
+        >
+          <History />
+          History
+        </button>
+      </div>
+      <div className="workspace">
+        {(chat || pending) && (
+          <div ref={log} className="thread" role="log">
+            {chat?.turns.map((turn, i) => (
+              <article key={i}>
+                <p>{turn.prompt}</p>
+                <strong>Grove · Simulated reply</strong>
+                <p>{turn.reply}</p>
+              </article>
+            ))}
+            {pending && (
+              <article>
+                <p>
+                  {draft}
+                  {attachment ? `\nAttached: ${attachment}` : ""}
+                </p>
+                <strong>Preparing simulated reply…</strong>
+              </article>
             )}
-            <Composer
-              {...{ input, draft, edit, context, update, submit, pending }}
-            />
-            {!chat && !pending && <Suggestions pick={pick} />}
           </div>
-          {!chat && !pending && <Templates pick={pick} />}
+        )}
+        <div className="center">
+          {!chat && !pending && <Welcome name={catalog.settings.displayName} />}
+          {message.isError && (
+            <p role="alert">
+              Could not save this reply. Check local storage and retry.
+            </p>
+          )}
+          <Composer
+            input={input}
+            draft={draft}
+            edit={edit}
+            context={context}
+            update={update}
+            submit={submit}
+            pending={pending}
+            attachment={attachment}
+            attach={setAttachment}
+            models={catalog.models.map((item) => item.name)}
+            sources={catalog.knowledgeBases.map((item) => item.name)}
+            counts={Object.fromEntries(
+              catalog.knowledgeBases.map((item) => [
+                item.name,
+                item.documents.length,
+              ]),
+            )}
+          />
+          {!chat && !pending && <Suggestions pick={pick} />}
         </div>
-      </main>
+        {!chat && !pending && <Templates pick={pick} />}
+      </div>
       <dialog ref={history} aria-label="History">
         <h2>
           History
