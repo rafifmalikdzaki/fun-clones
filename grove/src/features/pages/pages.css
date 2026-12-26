@@ -13,6 +13,7 @@
   flex-wrap: wrap;
 }
 .page a.pill {
+  color: inherit;
   text-decoration: none;
 }
 .page-head .inline {

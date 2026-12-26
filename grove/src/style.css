@@ -253,7 +253,7 @@ header strong {
   font-weight: 600;
 }
 header span,
-header > button:first-of-type {
+header > button[aria-label="Show sidebar"] {
   color: #727275;
 }
 .status,

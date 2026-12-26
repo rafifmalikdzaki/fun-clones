@@ -180,6 +180,7 @@ export function promoteDeployment(id: string) {
                 ...item,
                 status: "live" as const,
                 previousVersion: item.version,
+                version: `v${Number(item.version.replace(/\D/g, "") || 0) + 1}`,
               }
             : item,
         ),
