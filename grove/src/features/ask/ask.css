@@ -11,7 +11,8 @@ form {
   box-shadow: 0 0.1rem 0.5rem #00000008;
 }
 form:focus-within {
-  border-color: #cacacf;
+  border-color: #9186e0;
+  box-shadow: 0 0 0 2px #8479f024;
 }
 textarea {
   display: block;
@@ -19,6 +20,8 @@ textarea {
   width: 100%;
   height: 5.4rem;
   font-size: 1.1rem;
+}
+textarea:focus-visible {
   outline: none;
 }
 textarea::placeholder {
@@ -49,6 +52,7 @@ fieldset i {
 }
 .picker {
   position: relative;
+  padding: 0 0.65rem;
   font-weight: 500;
 }
 .picker span,

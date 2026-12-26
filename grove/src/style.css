@@ -137,9 +137,9 @@ nav button {
 }
 nav svg,
 .tabs svg {
-  fill: #737375;
+  fill: #73737555;
   stroke: #55555a;
-  stroke-width: 1.2;
+  stroke-width: 1.6;
 }
 nav small {
   margin-left: auto;
@@ -306,8 +306,8 @@ header > button:first-of-type {
 }
 h1 {
   font-size: 2.23rem;
-  font-weight: 600;
-  letter-spacing: -0.08rem;
+  font-weight: 560;
+  letter-spacing: -0.025rem;
 }
 .welcome p {
   margin-top: 0.55rem;
@@ -379,7 +379,7 @@ h1 {
   display: block;
   margin-top: 0.3rem;
   white-space: normal;
-  max-width: 11.4rem;
+  max-width: 12.3rem;
   min-height: 3.2em;
   color: #6a6c73;
   font-size: 0.94rem;
