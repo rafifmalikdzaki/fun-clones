@@ -79,9 +79,6 @@ footer small{flex:1;text-align:center}
 #summary section{margin-top:16px;padding-top:12px}
 #summary p,#export p{margin:10px 0}
 textarea{width:100%;display:block;margin:10px 0}
-dialog{max-width:min(92%,500px);border:0;border-radius:16px;padding:24px;color:inherit}
-dialog::backdrop{background:#17143366}
-dialog p{margin:12px 0 20px}
 @media(max-width:1050px){
  .question{grid-template-columns:24px 1fr;padding:14px}
  .choices{grid-column:2}
@@ -111,7 +108,7 @@ dialog p{margin:12px 0 20px}
       <h1 tabindex="-1" id="title">Periksa usulan penyamaran</h1>
       <div class="progress"><span id="position"></span><div id="track" aria-hidden="true"></div></div>
     </div>
-    <details id="help"><summary>Panduan penilaian & privasi</summary>
+    <details id="help"><summary>Panduan penilaian · Rahasia, kerjakan sendiri tanpa AI</summary>
       <p>Kerjakan sendiri di laptop. Jangan gunakan AI, penerjemah daring, atau bantuan penilai lain. Pesan ini sintetis dan bersifat rahasia. Jangan unggah atau teruskan berkas ini.</p>
       <p>Baca ulang pesan asli dan konteksnya. Usulan bisa keliru. Nilai setiap aspek secara terpisah. Jika informasi publik keliru disamarkan, pilih Tidak untuk jenis entitas. Batas karakter dimulai dari 0; angka akhir tidak termasuk.</p>
       <p>Selesaikan dalam satu sesi. Memuat ulang halaman akan menghapus jawaban. Setelah selesai, unduh <strong id="filename"></strong> dan kirim hanya berkas itu secara pribadi ke koordinator. Waktu per pesan dicatat selama tab terlihat.</p>

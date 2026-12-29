@@ -10,6 +10,7 @@ This repo is a workshop for rebuilding familiar interfaces and motion studies on
 - [`baseten/`](./baseten/) — Baseten public marketing site, plus a first-principles lesson path in `baseten/learn/`.
 - [`grainflow/`](./grainflow/) — Splash-only window with Three.js grain flow, string streamlines, and a dye fluid that keeps moving on its own.
 - [`grove/`](./grove/) — Local-first Grove platform with models, knowledge bases, deployments, Ask Grove, React, TanStack Router and Query, Tauri 2, and a [hands-on Ask rebuild guide](./grove/learn/01-setup.md).
+- [`annotation/`](./annotation/) — TypeScript CLI for generating offline Indonesian rating forms with undo, review, and JSONL export. No desktop shell or server required.
 
 ## How to run a clone
 
