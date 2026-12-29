@@ -1,0 +1,5 @@
+node_modules/
+*.html
+!src/template.html
+*.jsonl
+private/

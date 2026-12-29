@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="id">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<title>Tinjauan pesan • Bahasa Indonesia</title>
+<style>
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+:root{--ink:#202339;--muted:#60657b;--line:#e1e3ec;--accent:#5540c4;--soft:#efecff;--error:#b1273c}
+body{margin:0;background:#f5f6fa;color:var(--ink);font:15px/1.5 system-ui,sans-serif}
+body,main{min-height:100dvh}
+main{display:flex;flex-direction:column}
+.wrap{width:min(1240px,94%);margin-inline:auto}
+.row,button,.button,.brand{display:flex;align-items:center;gap:10px}
+.between{justify-content:space-between}
+header,footer{background:white;border-bottom:1px solid var(--line)}
+header .wrap,footer .wrap{padding-block:13px}
+.brand{font-weight:750;font-size:18px;letter-spacing:-.5px}
+svg{width:32px;height:32px}
+#who,#count{background:var(--soft);color:#4933ad;padding:5px 11px;border-radius:20px;font-weight:650;font-size:13px}
+button,.button{font:600 14px system-ui;color:var(--ink);background:white;border:1px solid #cdd0df;border-radius:9px;padding:0 16px;min-height:42px;text-decoration:none;cursor:pointer;justify-content:center}
+button:hover:not(:disabled),.button:hover{background:#f3f1ff;border-color:var(--accent)}
+button:disabled{opacity:.46;cursor:default}
+.primary,.primary:hover:not(:disabled){background:var(--accent);color:white;border-color:var(--accent)}
+.primary:hover:not(:disabled){background:#412da8}
+:focus-visible{outline:3px solid #745afe;outline-offset:3px}
+.heading{padding:22px 0 16px}
+h1,h2,p{margin:0}
+h1{font-size:clamp(21px,2vw,28px);letter-spacing:-.7px}
+h2{font-size:18px;letter-spacing:-.35px}
+small,summary,.muted,code{font-size:13px;color:var(--muted)}
+summary{cursor:pointer;font-weight:650;color:var(--accent)}
+details p{margin-top:8px}
+#help{margin-bottom:16px}
+#help[open]{background:white;padding:16px;border-radius:12px}
+#track{display:flex;gap:5px;margin-top:9px}
+#track i{flex:1;height:5px;background:#dcdeea;border-radius:5px}
+#track .current{background:#9987fc}
+#track .done{background:var(--accent)}
+.progress{width:min(25vw,220px);font-weight:650;font-size:14px}
+#editor{display:grid;grid-template-columns:1fr 1.1fr;align-items:start;gap:20px;margin-bottom:24px}
+article,aside{min-width:0;background:white;border:1px solid var(--line);border-radius:16px;box-shadow:0 3px 8px #22254d05;overflow-wrap:anywhere}
+aside{position:sticky;top:16px;max-height:calc(100dvh - 110px);overflow:auto}
+aside section,article>.row,#summary,#export{padding:18px 22px}
+aside section+section,.question,#summary section{border-top:1px solid var(--line)}
+.caption{font-size:12px;text-transform:uppercase;letter-spacing:1.2px;font-weight:750;color:var(--muted);margin-bottom:9px}
+#context{display:flex;flex-wrap:wrap;gap:6px}
+#context span{background:#f3f4f9;padding:4px 9px;border-radius:6px;font-size:13px}
+#original,#masked{white-space:pre-wrap;font-size:17px;line-height:1.75;margin-top:9px}
+#masked{padding:12px 15px;background:#f6f7fb;border-radius:9px}
+mark{border-radius:4px;padding:2px 0;box-decoration-break:clone}
+.mask{background:#e7e1ff;color:#432798}
+.negative{background:#fff0c9;color:#764407}
+.retain{background:#d4f4eb;color:#10594d}
+#spans .row{flex-wrap:wrap;gap:6px;font-size:14px;margin-top:9px}
+#spans mark{padding:3px 7px;font-weight:650}
+code{margin-left:auto}
+.question{display:grid;grid-template-columns:24px 1fr auto;align-items:center;gap:10px;padding:15px 22px;scroll-margin-block:100px}
+.number{font-size:12px;font-weight:700;background:#f0f1f6;border-radius:50%;text-align:center;line-height:24px}
+.answered .number{background:var(--soft);color:var(--accent)}
+.choices{display:flex;gap:6px}
+label{cursor:pointer;position:relative;flex:1}
+input{position:absolute;opacity:0;width:1px;height:1px}
+label span{display:flex;align-items:center;justify-content:center;gap:6px;min-height:42px;padding:6px 11px;border:1px solid #ced1df;border-radius:9px;font-weight:550;font-size:14px}
+label:hover span{border-color:var(--accent)}
+input:checked+span{background:var(--soft);color:#4028ad;border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+input:focus-visible+span{outline:3px solid #9485ea;outline-offset:2px}
+.binary span:before{content:'';width:12px;height:12px;border:1px solid #9398af;border-radius:50%}
+.binary :checked+span:before{background:var(--accent);border-color:var(--accent);box-shadow:inset 0 0 0 3px white}
+.scale p,.scale .choices,.warning{grid-column:2/-1}
+.scale label span{height:100%;flex-direction:column;text-align:center;line-height:1.25;padding:8px 3px;font-size:12px}
+.scale b{font-size:17px}
+.invalid{background:#fff6f5}
+.warning,#error{color:var(--error);font-size:13px;font-weight:600}
+footer{position:sticky;bottom:0;margin-top:auto;border-top:1px solid var(--line);z-index:2}
+footer small{flex:1;text-align:center}
+#summary,#export{max-width:850px;margin:0 auto 24px}
+#summary section{margin-top:16px;padding-top:12px}
+#summary p,#export p{margin:10px 0}
+textarea{width:100%;display:block;margin:10px 0}
+dialog{max-width:min(92%,500px);border:0;border-radius:16px;padding:24px;color:inherit}
+dialog::backdrop{background:#17143366}
+dialog p{margin:12px 0 20px}
+@media(max-width:1050px){
+ .question{grid-template-columns:24px 1fr;padding:14px}
+ .choices{grid-column:2}
+}
+@media(max-width:800px){
+ #editor{grid-template-columns:1fr;gap:14px}
+ aside{position:static;max-height:none}
+ .heading{flex-wrap:wrap;padding:14px 0}
+ .progress{width:100%}
+ footer small{display:none}
+ .scale .choices{grid-column:1/-1;flex-direction:column}
+ .scale label span{flex-direction:row;justify-content:flex-start;padding-inline:14px;gap:12px;font-size:14px}
+ button,.button{padding:0 9px;font-size:13px}
+ .row{gap:6px}
+ aside section,article>.row{padding:15px}
+ .brand{font-size:16px}
+ footer .wrap{flex-wrap:wrap;padding-block:9px}
+}
+</style>
+<main>
+  <header><div class="wrap row between">
+    <div class="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#5540c4"/><path d="M8 10h16M8 16h8M8 22h5m4-1 3 3 6-8" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Tinjauan pesan</div>
+    <span id="who"></span>
+  </div></header>
+  <div class="wrap">
+    <div class="heading row between">
+      <h1 tabindex="-1" id="title">Periksa usulan penyamaran</h1>
+      <div class="progress"><span id="position"></span><div id="track" aria-hidden="true"></div></div>
+    </div>
+    <details id="help"><summary>Panduan penilaian & privasi</summary>
+      <p>Kerjakan sendiri di laptop. Jangan gunakan AI, penerjemah daring, atau bantuan penilai lain. Pesan ini sintetis dan bersifat rahasia. Jangan unggah atau teruskan berkas ini.</p>
+      <p>Baca ulang pesan asli dan konteksnya. Usulan bisa keliru. Nilai setiap aspek secara terpisah. Jika informasi publik keliru disamarkan, pilih Tidak untuk jenis entitas. Batas karakter dimulai dari 0; angka akhir tidak termasuk.</p>
+      <p>Selesaikan dalam satu sesi. Memuat ulang halaman akan menghapus jawaban. Setelah selesai, unduh <strong id="filename"></strong> dan kirim hanya berkas itu secara pribadi ke koordinator. Waktu per pesan dicatat selama tab terlihat.</p>
+    </details>
+    <div id="editor">
+      <aside>
+        <section><div class="caption">Konteks pesan</div><div id="context"></div></section>
+        <section><h2>Pesan asli</h2><div id="original"></div></section>
+        <section><div class="caption">Usulan penandaan</div><div id="spans"></div></section>
+        <section><h2>Setelah penyamaran</h2><div id="masked"></div></section>
+      </aside>
+      <article><div class="row between"><h2>Penilaian Anda</h2><span id="count" role="status"></span></div>
+        <div id="questions"></div>
+      </article>
+    </div>
+    <article id="summary" hidden></article>
+    <article id="export" hidden>
+      <h2>Jawaban siap disimpan</h2><p id="instructions"></p>
+      <label for="backup">Salinan jawaban (JSONL)</label>
+      <textarea id="backup" readonly rows="6" spellcheck="false"></textarea>
+      <div class="row"><button id="copy">Salin jawaban</button><span id="status" role="status"></span></div>
+    </article>
+  </div>
+  <footer>
+    <div class="wrap row between">
+      <div class="row">
+        <button id="undo" title="Ctrl/⌘ + Z">↶ Urungkan</button>
+        <button id="redo" title="Ctrl/⌘ + Shift + Z">↷ Ulangi</button>
+      </div>
+      <small id="notice">Jawaban hilang jika halaman dimuat ulang.</small>
+      <span id="error" role="alert"></span>
+      <div class="row">
+        <button id="back">Kembali</button>
+        <button id="next" class="primary">Lanjut →</button>
+        <a id="save" class="button primary" href="#" hidden>Unduh jawaban</a>
+      </div>
+    </div>
+  </footer>
+</main>
+<script type="application/json" id="data"><!-- data --></script>
+<script type="module">/* reviewer */</script>
+</html>

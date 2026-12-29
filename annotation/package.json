@@ -1,0 +1,18 @@
+{
+  "name": "annotation",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "generate": "node src/generate.ts",
+    "build": "tsc --noEmit --strict --target es2022 --module nodenext --types node --allowImportingTsExtensions src/*.ts tests/*.ts",
+    "test": "node --test tests/*.test.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "playwright": "^1.66.1",
+    "typescript": "^7.1.2"
+  }
+}
