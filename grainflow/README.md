@@ -2,6 +2,8 @@
 
 Splash-only desktop window. Static HTML and CSS paint first, then a Three.js animation runs. There is no later home screen.
 
+Developed with **Grok / Cursor Auto** (AI attribution allowed; see the top-level README "Developed with" table).
+
 A toggle on the splash switches between grain flow, the string streamlines, and a dye fluid. The fluid keeps its own drifting currents and also follows the pointer. Grain mode has count and size sliders. Shrinking the grains, or enlarging the window, raises the grain count in proportion.
 
 Stack: Tauri 2, SolidJS 2, Vite 8, TypeScript, Three.js. No Tailwind, Kobalte, router, or SQLite.

@@ -2,6 +2,8 @@
 
 Learning clone of the public [baseten.co](https://www.baseten.co/) marketing site.
 
+Developed with **Grok / Cursor Auto** (AI attribution allowed; see the top-level README "Developed with" table).
+
 The finished site is the reference. The lesson path in [`learn/`](./learn/) shows how to rebuild it from tokens, layout, components, motion, and routing.
 
 Stack: Tauri 2, SolidJS 2, Vite 8, Tailwind CSS 4, Kobalte 2, Transitions.dev CSS. Hash routing keeps the desktop shell working. Page content lives in typed modules under `src/content/`. There is no SQLite.

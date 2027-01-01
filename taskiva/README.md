@@ -2,6 +2,8 @@
 
 Local-first desktop clone of the Taskiva / Garnaco project dashboard.
 
+Developed with **Grok / Cursor Auto** (AI attribution allowed; see the top-level README "Developed with" table).
+
 Stack: Tauri 2, SolidJS 2, Vite 8, Tailwind CSS 4, Kobalte 2, SQLite via `@tauri-apps/plugin-sql`. Browser `pnpm dev` uses the same repository over an in-memory seed.
 
 ## Commands

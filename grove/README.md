@@ -2,6 +2,8 @@
 
 Local-first Grove platform for models, knowledge bases, deployments, and Ask Grove. This folder is the working app. The original Ask-screen rebuild path is still in [`learn/`](learn/01-setup.md).
 
+Developed with **Grok / Cursor Auto** (AI attribution allowed; see the top-level README "Developed with" table).
+
 The signed-in profile is **Jiro**. Change the display name in Settings; the Ask greeting follows it.
 
 ## Run

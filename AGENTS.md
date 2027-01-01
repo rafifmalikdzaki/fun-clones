@@ -2,6 +2,24 @@
 
 This file is the default briefing for a new clone of `fun-clones` when the user has not pointed you at a specific existing project.
 
+## What this repo is for
+
+`fun-clones` exists to teach its owner how to use different tech stacks, and to
+serve as a reference for recreating each clone **by hand, without AI**. Every
+clone must therefore be:
+
+- **Educational.** Code reads as a teaching example: clear names, small
+  modules, comments that explain *why* rather than *what*, and a `learn/`
+  lesson path that walks through rebuilding the clone step by step (follow the
+  format of `baseten/learn/` or `grove/learn/`).
+- **Architecturally excellent.** Apply backend-engineering discipline (typed
+  data contracts, tested invariants, persistence behind small dedicated
+  modules, explicit error handling) and frontend-engineering discipline
+  (component hierarchy, unidirectional data flow, design tokens, accessibility,
+  and tests at data / component / integration levels). Extract shared hooks
+  instead of duplicating logic, and keep content, persistence, routing, and
+  presentation in separate layers.
+
 ## What this repo is
 
 `fun-clones` is a meta-repo. Each subdirectory is an independent UI clone. There is no root `package.json`, shared workspace, or monorepo task runner.
@@ -12,6 +30,8 @@ Current clones:
 - `baseten/` — marketing-site clone and lesson path
 - `grainflow/` — splash window with grain, strings, and fluid modes
 - `grove/` — local-first Grove platform and Ask-screen lesson path
+- `apodex/` — Apodex Flash product page clone with benchmark charts
+- `annotation/` — TypeScript CLI for offline Indonesian rating forms
 
 Read the top-level `README.md` and the clone's own `README.md` before changing code.
 
@@ -49,11 +69,12 @@ When the user wants a new clone and has not named an existing folder:
    - TypeScript
    - Vite
    - pnpm
-4. Give the clone its own Vite port. Do not reuse 5173, 5174, or 5175.
-5. Write a clone `README.md` with purpose, stack, commands, and what is out of scope.
-6. Add the clone to the top-level `README.md` list.
-7. Add tests for the clone's core behavior.
-8. Verify the UI in the browser, and in the native window when the user asked for the desktop app.
+4. Give the clone its own Vite port. Do not reuse a port already listed in the top-level `README.md` port table.
+5. Write a clone `README.md` that explains how the clone works: its purpose, tech stack, architecture (with a module map or data-flow diagram), commands, and what is out of scope. It must also name the model used to develop the clone. AI attribution is allowed and expected — record it honestly (for example, "Developed with Mistral 5 Flash"). Add an `ARCHITECTURE.md` with a bottom-up map: full component inventory (name, label, props, state), the data/persistence layers, design decisions with alternatives considered, and import layering rules — follow `apodex/ARCHITECTURE.md`.
+6. Write a `learn/` lesson path that teaches rebuilding the clone by hand, following the format of `baseten/learn/`: ordered lessons from setup through tokens, layout, components, data, motion, and testing, each with a hands-on exercise.
+7. Add the clone to the top-level `README.md` clone list, port table, and "Developed with" model table.
+8. Add tests for the clone's core behavior: data/invariant tests, component interaction tests, and at least one integration test through the router.
+9. Verify the UI in the browser, and in the native window when the user asked for the desktop app.
 
 Stay inside the new folder. Do not turn the repo into a shared workspace.
 
